@@ -1,0 +1,23 @@
+language: ko-KR
+reviews:
+  path_instructions:
+    - path: "src/main/java/**/*.java"
+      instructions: |
+        12주차 JWT 인증·인가 실습입니다. 11주차 배달 앱 코드를 이어서 사용하며, 첫 커밋 "chore: 11주차 코드 이전"은 리뷰 대상이 아닙니다.
+        JwtProvider의 토큰 생성·검증, Payload에 민감 정보가 없는지, Secret Key를 환경 변수로 받는지,
+        AuthInterceptor의 401 처리와 CORS 사전 요청(OPTIONS) 통과, @LoginMember ArgumentResolver,
+        서비스 계층의 본인 확인(403), 401·403·404 구분을 중심으로 피드백해주세요.
+        Spring Security 도입이나 Refresh Token은 요구하지 마세요.
+    - path: "src/test/**/*.java"
+      instructions: |
+        토큰 없음 401, 다른 회원 토큰 403, 본인 토큰 성공 세 경우가 MockMvc로 Interceptor와 ArgumentResolver를 거쳐 검증되는지 확인해주세요.
+        테스트에 실제 비밀번호나 운영용 키가 들어가지 않았는지 확인해주세요.
+    - path: "**/{Dockerfile,docker-compose.yml,default.conf}"
+      instructions: |
+        3티어(Nginx → app → MySQL) docker compose 실습입니다. eclipse-temurin:21-jre, mysql:8.4, nginx:1.28 고정 태그,
+        서비스 이름으로 통신하는지, 80번 포트만 공개하는지, healthcheck와 service_healthy, volume 유지,
+        비밀 값이 Dockerfile·compose·이미지에 직접 들어가지 않고 .env로 분리됐는지 확인해주세요.
+        EC2 배포나 HTTPS 설정은 요구하지 마세요.
+    - path: ".github/workflows/**"
+      instructions: |
+        push와 pull request마다 JDK 21로 ./gradlew test가 실행되는지 확인해주세요. 비밀 값을 워크플로 파일에 직접 적지 않았는지 확인해주세요.
