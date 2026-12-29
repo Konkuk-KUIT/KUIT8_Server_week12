@@ -45,7 +45,8 @@ class MemberApiTests {
                                 {"email":"demo@example.com","password":"practice123"}
                                 """))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.result").isNumber());
+                .andExpect(jsonPath("$.result.accessToken").isString())
+                .andExpect(jsonPath("$.result.tokenType").value("Bearer"));
         mvc.perform(post("/members").contentType(MediaType.APPLICATION_JSON).content(signup))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("MEMBER409"));

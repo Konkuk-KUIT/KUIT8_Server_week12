@@ -3,10 +3,12 @@ package com.kuit.baemin.service;
 import static com.kuit.baemin.exception.errorcode.ErrorStatus.INVALID_PASSWORD;
 import static com.kuit.baemin.exception.errorcode.ErrorStatus.MEMBER_NOT_FOUND;
 
+import com.kuit.baemin.auth.JwtProvider;
 import com.kuit.baemin.domain.member.Member;
 import com.kuit.baemin.domain.member.MemberStatus;
 import com.kuit.baemin.dto.request.LoginReq;
 import com.kuit.baemin.dto.request.SignUpReq;
+import com.kuit.baemin.dto.response.LoginRes;
 import com.kuit.baemin.dto.response.MemberRes;
 import com.kuit.baemin.exception.MemberException;
 import com.kuit.baemin.exception.errorcode.ErrorStatus;
@@ -25,6 +27,8 @@ public class MemberService {
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
+
+    private final JwtProvider jwtProvider;
 
     /**
      * 회원 가입
@@ -63,7 +67,7 @@ public class MemberService {
     /**
      * 로그인
      */
-    public Long login(LoginReq req) {
+    public LoginRes login(LoginReq req) {
         Member member = memberRepository
                 .findByEmailAndStatus(req.getEmail(), MemberStatus.ACTIVE)
                 .orElseThrow(() -> new MemberException(MEMBER_NOT_FOUND));
@@ -72,7 +76,9 @@ public class MemberService {
             throw new MemberException(INVALID_PASSWORD);
         }
 
-        return member.getId();
+        String accessToken = jwtProvider.createAccessToken(member.getId());
+
+        return new LoginRes(accessToken,"Bearer");
     }
 
     /**

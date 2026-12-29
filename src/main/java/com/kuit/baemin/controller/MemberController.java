@@ -3,13 +3,13 @@ package com.kuit.baemin.controller;
 import com.kuit.baemin.common.dto.ApiResponse;
 import com.kuit.baemin.dto.request.LoginReq;
 import com.kuit.baemin.dto.request.SignUpReq;
+import com.kuit.baemin.dto.response.LoginRes;
 import com.kuit.baemin.dto.response.MemberRes;
 import com.kuit.baemin.service.MemberService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-/** 11주차 참고 API. 로그인 예제는 회원 ID를 반환합니다. */
 @RestController
 @RequestMapping("/members")
 @RequiredArgsConstructor
@@ -30,7 +30,7 @@ public class MemberController {
      * POST /members/login — 로그인
      */
     @PostMapping("/login")
-    public ApiResponse<Long> login(@Valid @RequestBody LoginReq req) {
+    public ApiResponse<LoginRes> login(@Valid @RequestBody LoginReq req) {
         return ApiResponse.of(memberService.login(req));
     }
 
