@@ -41,13 +41,16 @@ public class ReviewController {
     @PatchMapping("/reviews/{reviewId}")
     public ApiResponse<ReviewRes> updateReview(
             @PathVariable Long reviewId,
+            @LoginMember Long memberId,
             @Valid @RequestBody ReviewUpdateReq req) {
-        return ApiResponse.of(reviewService.updateReview(reviewId, req));
+        return ApiResponse.of(reviewService.updateReview(reviewId, memberId, req));
     }
 
     @DeleteMapping("/reviews/{reviewId}")
     public ApiResponse<Long> deleteReview(
-            @PathVariable Long reviewId) {
-        return ApiResponse.of(reviewService.deleteReview(reviewId));
+            @PathVariable Long reviewId,
+            @LoginMember Long memberId
+    ) {
+        return ApiResponse.of(reviewService.deleteReview(reviewId, memberId));
     }
 }

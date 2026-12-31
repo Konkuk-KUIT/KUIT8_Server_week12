@@ -6,6 +6,7 @@ import com.kuit.baemin.domain.review.Review;
 import com.kuit.baemin.dto.request.ReviewCreateReq;
 import com.kuit.baemin.dto.request.ReviewUpdateReq;
 import com.kuit.baemin.dto.response.ReviewRes;
+import com.kuit.baemin.exception.GeneralException;
 import com.kuit.baemin.exception.MemberException;
 import com.kuit.baemin.exception.RestaurantException;
 import com.kuit.baemin.exception.ReviewException;
@@ -32,6 +33,12 @@ public class ReviewService {
     private Review findReviewById(Long reviewId) {
         return reviewRepository.findById(reviewId)
                 .orElseThrow(() -> new ReviewException(REVIEW_NOT_FOUND));
+    }
+
+    private void validateReviewOwner(Review review, Long memberId) {
+        if (!review.getMember().getId().equals(memberId)) {
+            throw new GeneralException(FORBIDDEN);
+        }
     }
 
     @Transactional
@@ -84,28 +91,36 @@ public class ReviewService {
     }
 
     @Transactional
-    public ReviewRes updateReview(Long reviewId, ReviewUpdateReq req) {
+    public ReviewRes updateReview(Long reviewId, Long memberId, ReviewUpdateReq req) {
 
         // 1. 수정할 내용이 존재하는지 검사
         if (req.getContent() == null && req.getRating() == null)
             throw new ReviewException(BAD_REQUEST);
         // 2. 리뷰 조회 및 예외 처리
         Review review = findReviewById(reviewId);
-        // 3. 리뷰 엔티티 수정
+
+        // 3. 작성자 본인 여부 확인
+        validateReviewOwner(review, memberId);
+
+        // 4. 리뷰 엔티티 수정
         review.update(req.getContent(), req.getRating());
-        // 4. 수정된 엔티티를 DTO로 변환하여 반환
+
+        // 5. DTO 변환 후 반환
         return ReviewRes.from(review);
     }
 
     @Transactional
-    public Long deleteReview(Long reviewId) {
+    public Long deleteReview(Long reviewId, Long memberId) {
 
         // 1. 리뷰 조회 및 존재 여부 확인
         Review review = findReviewById(reviewId);
 
-        // 2. 리뷰 삭제
+        // 2. 작성자 본인 여부 확인
+        validateReviewOwner(review, memberId);
+
+        // 3. 리뷰 삭제
         reviewRepository.delete(review);
-        // 3. 삭제한 리뷰 ID 반환
+        // 4. 삭제한 리뷰 ID 반환
         return reviewId;
     }
 }
