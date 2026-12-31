@@ -35,9 +35,9 @@ public class ReviewService {
     }
 
     @Transactional
-    public Long createReview(Long restaurantId, ReviewCreateReq req) {
+    public Long createReview(Long restaurantId, Long memberId, ReviewCreateReq req) {
         Member member = memberRepository
-                .findById(req.getMemberId())
+                .findById(memberId)
                 .orElseThrow(() -> new MemberException(MEMBER_NOT_FOUND));
 
         Restaurant restaurant = restaurantRepository

@@ -1,5 +1,6 @@
 package com.kuit.baemin.controller;
 
+import com.kuit.baemin.auth.LoginMember;
 import com.kuit.baemin.common.dto.ApiResponse;
 import com.kuit.baemin.dto.request.ReviewCreateReq;
 import com.kuit.baemin.dto.request.ReviewUpdateReq;
@@ -20,8 +21,9 @@ public class ReviewController {
     @ResponseStatus(org.springframework.http.HttpStatus.CREATED)
     public ApiResponse<Long> createReview(
             @PathVariable Long restaurantId,
+            @LoginMember Long memberId,
             @Valid @RequestBody ReviewCreateReq req) {
-        return ApiResponse.of(reviewService.createReview(restaurantId, req));
+        return ApiResponse.of(reviewService.createReview(restaurantId, memberId, req));
     }
 
     @GetMapping("/reviews/{reviewId}")
