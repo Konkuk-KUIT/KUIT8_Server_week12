@@ -1,5 +1,6 @@
 package com.kuit.baemin.controller;
 
+import com.kuit.baemin.auth.LoginMember;
 import com.kuit.baemin.common.dto.ApiResponse;
 import com.kuit.baemin.dto.request.LoginReq;
 import com.kuit.baemin.dto.request.SignUpReq;
@@ -35,10 +36,10 @@ public class MemberController {
     }
 
     /**
-     * GET /members/{memberId} — 회원 단건 조회
+     * GET /members/me — 로그인 회원 본인 정보 조회
      */
-    @GetMapping("/{memberId}")
-    public ApiResponse<MemberRes> getMember(@PathVariable Long memberId) {
+    @GetMapping("/me")
+    public ApiResponse<MemberRes> getMember(@LoginMember Long memberId) {
         return ApiResponse.of(memberService.getMember(memberId));
     }
 }

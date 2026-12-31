@@ -26,10 +26,10 @@ class MemberApiTests {
     }
 
     @Test
-    void missingMemberReturns404() throws Exception {
-        mvc.perform(get("/members/999999"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.code").value("MEMBER404"));
+    void getMyInfoWithoutTokenReturns401() throws Exception {
+        mvc.perform(get("/members/me"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("COMMON401"));
     }
 
     @Test
